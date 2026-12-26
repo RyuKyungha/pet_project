@@ -57,6 +57,7 @@ _build
 **/runs/*
 **/logs/*
 **/recordings/*
+!**/.gitkeep
 
 # Pre-Trained Checkpoints
 /.pretrained_checkpoints/

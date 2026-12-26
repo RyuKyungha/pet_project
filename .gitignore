@@ -1,15 +1,16 @@
-# External upstream framework (clone separately: IsaacLab v2.3.1)
-/IsaacLab/
+# ROS 2 colcon build artifacts (keep empty folder structure via .gitkeep)
+/pet_ws/build/*
+!/pet_ws/build/.gitkeep
+/pet_ws/install/*
+!/pet_ws/install/.gitkeep
+/pet_ws/log/*
+!/pet_ws/log/.gitkeep
 
-# ROS 2 colcon build artifacts
-/pet_ws/build/
-/pet_ws/install/
-/pet_ws/log/
-
-# Large training logs, checkpoints & Hydra outputs
-**/logs/
-**/output/
-**/outputs/
+# Large training logs, checkpoints & Hydra outputs (keep empty folder structure via .gitkeep)
+**/logs/*
+**/output/*
+**/outputs/*
+!**/.gitkeep
 **/runs/
 **/videos/
 **/wandb/
