@@ -1,0 +1,140 @@
+<?xml version="1.0" ?>
+<robot name="pet" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+<xacro:include filename="$(find pet_description)/urdf/materials.xacro" />
+<xacro:include filename="$(find pet_description)/urdf/pet.ros2control" />
+<xacro:include filename="$(find pet_description)/urdf/pet.gazebo" />
+<link name="base_link">
+  <inertial>
+    <origin xyz="-0.00030735674270349284 -0.0009048597900005883 0.0005378547408183379" rpy="0 0 0"/>
+    <mass value="5.54463453991534"/>
+    <inertia ixx="0.009622" iyy="0.006213" izz="0.00763" ixy="-2.2e-05" iyz="-2.2e-05" ixz="-2.2e-05"/>
+  </inertial>
+  <visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find pet_description)/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find pet_description)/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="leg_1_1">
+  <inertial>
+    <origin xyz="4.795764277878327e-07 4.805933332893697e-07 -0.013791804708034601" rpy="0 0 0"/>
+    <mass value="0.32926152978828355"/>
+    <inertia ixx="0.000144" iyy="0.000284" izz="0.000186" ixy="0.0" iyz="0.0" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.000149 0.029925 0.056652" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find pet_description)/meshes/leg_1_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.000149 0.029925 0.056652" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find pet_description)/meshes/leg_1_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="leg_2_1">
+  <inertial>
+    <origin xyz="4.795764278118478e-07 4.80593333268553e-07 -0.013791804708034601" rpy="0 0 0"/>
+    <mass value="0.32926152978828355"/>
+    <inertia ixx="0.000144" iyy="0.000284" izz="0.000186" ixy="0.0" iyz="0.0" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.000149 -0.028525 0.056652" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find pet_description)/meshes/leg_2_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.000149 -0.028525 0.056652" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find pet_description)/meshes/leg_2_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="foot_1_1">
+  <inertial>
+    <origin xyz="-0.027499520423572284 -0.012213881906671345 -0.0017909171897589754" rpy="0 0 0"/>
+    <mass value="0.9360091974222172"/>
+    <inertia ixx="0.00054" iyy="0.000351" izz="0.000647" ixy="0.0" iyz="3e-06" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.027351 0.029925 0.098352" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find pet_description)/meshes/foot_1_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.027351 0.029925 0.098352" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find pet_description)/meshes/foot_1_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="foot_2_1">
+  <inertial>
+    <origin xyz="-0.027499520423572236 0.012214843220145797 -0.0017909171897589338" rpy="0 0 0"/>
+    <mass value="0.9360091974222172"/>
+    <inertia ixx="0.00054" iyy="0.000351" izz="0.000647" ixy="-0.0" iyz="-3e-06" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.027351 -0.028525 0.098352" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find pet_description)/meshes/foot_2_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.027351 -0.028525 0.098352" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find pet_description)/meshes/foot_2_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<joint name="head_leg_1" type="continuous">
+  <origin xyz="-0.000149 -0.029925 -0.056652" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="leg_1_1"/>
+  <axis xyz="0.0 0.0 -1.0"/>
+</joint>
+
+<joint name="head_leg_2" type="continuous">
+  <origin xyz="-0.000149 0.028525 -0.056652" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="leg_2_1"/>
+  <axis xyz="0.0 0.0 -1.0"/>
+</joint>
+
+<joint name="leg_foot_1" type="continuous">
+  <origin xyz="0.0275 0.0 -0.0417" rpy="0 0 0"/>
+  <parent link="leg_1_1"/>
+  <child link="foot_1_1"/>
+  <axis xyz="1.0 -0.0 -0.0"/>
+</joint>
+
+<joint name="leg_foot_2" type="continuous">
+  <origin xyz="0.0275 0.0 -0.0417" rpy="0 0 0"/>
+  <parent link="leg_2_1"/>
+  <child link="foot_2_1"/>
+  <axis xyz="1.0 0.0 -0.0"/>
+</joint>
+
+</robot>

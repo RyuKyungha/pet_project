@@ -1,0 +1,38 @@
+# External upstream framework (clone separately: IsaacLab v2.3.1)
+/IsaacLab/
+
+# ROS 2 colcon build artifacts
+/pet_ws/build/
+/pet_ws/install/
+/pet_ws/log/
+
+# Large training logs, checkpoints & Hydra outputs
+**/logs/
+**/output/
+**/outputs/
+**/runs/
+**/videos/
+**/wandb/
+**/.neptune/
+**/recordings/
+/.pretrained_checkpoints/
+/datasets/
+
+# Python & build caches
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+**/*.egg-info/
+**/.pytest_cache/
+**/*.so
+**/*.log*
+**/*.dmp
+**/.thumbs
+.DS_Store
+*.tmp
+
+# IDE
+**/.idea/
+**/.vscode/
+!/pet_lab/.vscode
+!/pet_lab/.vscode/**
